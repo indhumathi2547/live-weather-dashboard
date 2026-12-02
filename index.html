@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live weather dashboard with current conditions and a five-day forecast.">
+  <title>Live Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Weatherly home">
+        <span class="brand-icon">☀</span><span>Weatherly</span>
+      </a>
+      <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+      <h1>Check the weather<br><span>wherever you are.</span></h1>
+      <p class="intro-copy">Get real-time weather conditions and a five-day forecast for any city.</p>
+    </section>
+
+    <form id="search-form" class="search-form" novalidate>
+      <label class="sr-only" for="city-input">Enter city name</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="city-input" name="city" type="text" placeholder="Search for a city..." autocomplete="off" maxlength="80">
+      <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+    </form>
+
+    <p id="message" class="message" role="status" aria-live="polite">Try a city such as Chennai, London, or Tokyo.</p>
+
+    <section id="weather-content" class="weather-content" hidden>
+      <div class="current-card">
+        <div class="current-main">
+          <div>
+            <p class="section-label">CURRENT WEATHER</p>
+            <h2 id="city-name">—</h2>
+            <p id="current-date" class="muted">—</p>
+            <p id="weather-description" class="weather-description">—</p>
+          </div>
+          <div class="current-temp">
+            <span id="current-icon" class="weather-icon" aria-hidden="true">☀️</span>
+            <div><span id="current-temperature" class="temperature">--°</span><span class="unit">C</span></div>
+          </div>
+        </div>
+        <div class="details-grid">
+          <div class="detail"><span class="detail-icon">🌡️</span><div><span class="detail-label">Feels like</span><strong id="feels-like">--°C</strong></div></div>
+          <div class="detail"><span class="detail-icon">💧</span><div><span class="detail-label">Humidity</span><strong id="humidity">--%</strong></div></div>
+          <div class="detail"><span class="detail-icon">💨</span><div><span class="detail-label">Wind speed</span><strong id="wind-speed">-- km/h</strong></div></div>
+          <div class="detail"><span class="detail-icon">☁️</span><div><span class="detail-label">Cloud cover</span><strong id="cloud-cover">--%</strong></div></div>
+        </div>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <div><p class="section-label">PLAN AHEAD</p><h2>5-day forecast</h2></div>
+          <span class="forecast-note">Daily outlook</span>
+        </div>
+        <div id="forecast-list" class="forecast-list"></div>
+      </section>
+    </section>
+
+    <footer><span>Weather data provided by Open-Meteo</span><span>Made with HTML · CSS · JavaScript</span></footer>
+  </main>
+</body>
+</html>
